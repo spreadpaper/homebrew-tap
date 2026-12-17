@@ -10,4 +10,4 @@ brew install --cask spreadpaper/tap/spreadpaper
 
 ## How the cask stays current
 
-`.github/workflows/update.yml` points the cask at the latest SpreadPaper release every six hours. The SpreadPaper release workflow also triggers it right after a release when `HOMEBREW_TAP_TOKEN` is set there.
+`.github/workflows/update.yml` points the cask at the latest SpreadPaper release every six hours. The SpreadPaper release workflow also triggers it right after a release when its GitHub App is configured there.
