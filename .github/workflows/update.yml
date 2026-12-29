@@ -26,6 +26,13 @@ jobs:
             echo "Cask is already at $version."
             exit 0
           fi
+          # A release is published before its build uploads the ZIP. Until the ZIP is
+          # there, leave the cask on the version that installs; the next run picks it up.
+          if ! gh api "repos/spreadpaper/SpreadPaper/releases/tags/${tag}" \
+              --jq '.assets[].name' | grep -qx 'SpreadPaper.zip'; then
+            echo "Release ${tag} has no SpreadPaper.zip yet; trying again on the next run."
+            exit 0
+          fi
           curl -fsSL -o SpreadPaper.zip \
             "https://github.com/spreadpaper/SpreadPaper/releases/download/${tag}/SpreadPaper.zip"
           sha=$(sha256sum SpreadPaper.zip | cut -d' ' -f1)
