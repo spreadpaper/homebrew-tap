@@ -1,6 +1,6 @@
 cask "spreadpaper" do
-  version "1.14.0"
-  sha256 "95fa6cb1e8d6e100a3fb5caa5b5a3eacce1bfc9ad80535888af51671466a2bdd"
+  version "1.15.0"
+  sha256 "9bdb64ba740aaa7dbaf4371b698c54444d78bc91359bc4242e1da0d4c54126c0"
 
   url "https://github.com/spreadpaper/SpreadPaper/releases/download/v#{version}/SpreadPaper.zip"
   name "SpreadPaper"
